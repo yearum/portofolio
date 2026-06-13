@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useInView } from 'react-intersection-observer';
-import { FiExternalLink, FiChevronRight } from 'react-icons/fi';
+import { FiChevronRight } from 'react-icons/fi';
 
 const ProjectCard = ({ project, inView, delay }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
     <div
       className={`glass-effect rounded-xl border border-teal-500/30 overflow-hidden transition-all duration-1000 transform card-hover ${
@@ -13,8 +11,6 @@ const ProjectCard = ({ project, inView, delay }) => {
           : 'opacity-0 translate-y-10'
       }`}
       style={{ transitionDelay: `${delay}ms` }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       {/* Header gradient */}
       <div className="h-2 bg-gradient-to-r from-teal-400 to-gold-light"></div>

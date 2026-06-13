@@ -26,7 +26,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="#" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <a href="/" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
               <div className="text-2xl font-bold gradient-text flex items-center gap-2">
                 <div className="w-8 h-8 bg-gradient-to-br from-teal-400 to-ocean-600 rounded-lg flex items-center justify-center text-white text-lg font-bold">
                   <FiCompass />
