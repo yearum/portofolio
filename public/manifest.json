@@ -1,0 +1,33 @@
+{
+  "short_name": "Nenglia",
+  "name": "Nenglia Fitri - The Lighthouse Journey",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect fill=%22%232d7a9e%22 width=%22192%22 height=%22192%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%22120%22 text-anchor=%22middle%22 dominant-baseline=%22central%22 fill=%22white%22>🗼</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0f3a4f",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#2d7a9e",
+  "description": "Nenglia Fitri - 3D Interactive Portfolio | Software Developer",
+  "categories": ["productivity", "portfolio"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 540 720%22><rect fill=%22%230f3a4f%22 width=%22540%22 height=%22720%22/></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1280 720%22><rect fill=%22%230f3a4f%22 width=%221280%22 height=%22720%22/></svg>",
+      "sizes": "1280x720",
+      "type": "image/svg+xml",
+      "form_factor": "wide"
+    }
+  ]
+}
