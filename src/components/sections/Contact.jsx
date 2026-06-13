@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import {
   FiMail,
-  FiPhone,
-  FiMapPin,
   FiGithub,
   FiLinkedin,
   FiInstagram,
@@ -37,7 +35,6 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     setTimeout(() => {
       setSubmitMessage('Terima kasih! Pesan Anda telah diterima.');
       setFormData({ name: '', email: '', message: '' });
@@ -120,7 +117,6 @@ const Contact = () => {
             <div className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-8">Informasi Kontak</h3>
 
-              {/* Contact items */}
               {contactInfo.map((contact, idx) => {
                 const Icon = contact.icon;
                 return (
@@ -184,7 +180,6 @@ const Contact = () => {
             >
               <h3 className="text-2xl font-bold text-white mb-6">Kirim Pesan</h3>
 
-              {/* Name field */}
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-teal-300 mb-2">
                   Nama
@@ -201,7 +196,6 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Email field */}
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-teal-300 mb-2">
                   Email
@@ -218,7 +212,6 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Message field */}
               <div>
                 <label htmlFor="message" className="block text-sm font-semibold text-teal-300 mb-2">
                   Pesan
@@ -235,7 +228,6 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              {/* Submit button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -245,7 +237,6 @@ const Contact = () => {
                 {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
               </button>
 
-              {/* Success message */}
               {submitMessage && (
                 <div className="p-4 bg-teal-500/20 border border-teal-400 rounded-lg text-teal-300 text-sm text-center">
                   {submitMessage}
