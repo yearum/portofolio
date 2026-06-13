@@ -6,6 +6,8 @@ import {
   FiLinkedin,
   FiInstagram,
   FiSend,
+  FiAlertCircle,
+  FiCheckCircle,
 } from 'react-icons/fi';
 
 const Contact = () => {
@@ -22,6 +24,32 @@ const Contact = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
+  const [messageType, setMessageType] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = 'Nama tidak boleh kosong';
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = 'Nama minimal 2 karakter';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email tidak boleh kosong';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'Email tidak valid';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Pesan tidak boleh kosong';
+    } else if (formData.message.trim().length < 10) {
+      newErrors.message = 'Pesan minimal 10 karakter';
+    }
+
+    return newErrors;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -29,21 +57,47 @@ const Contact = () => {
       ...prev,
       [name]: value,
     }));
+    if (errors[name]) {
+      setErrors((prev) => ({
+        ...prev,
+        [name]: '',
+      }));
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setSubmitMessage('');
+    setMessageType('');
+
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setSubmitMessage('❌ Mohon lengkapi semua field dengan benar');
+      setMessageType('error');
+      return;
+    }
+
     setIsSubmitting(true);
+    setErrors({});
 
     setTimeout(() => {
-      setSubmitMessage('Terima kasih! Pesan Anda telah diterima.');
-      setFormData({ name: '', email: '', message: '' });
-      setIsSubmitting(false);
+      try {
+        setSubmitMessage('✅ Terima kasih! Pesan Anda telah kami terima. Kami akan menghubungi Anda segera.');
+        setMessageType('success');
+        setFormData({ name: '', email: '', message: '' });
 
-      setTimeout(() => {
-        setSubmitMessage('');
-      }, 3000);
-    }, 1000);
+        setTimeout(() => {
+          setSubmitMessage('');
+          setMessageType('');
+        }, 5000);
+      } catch (error) {
+        setSubmitMessage('❌ Terjadi kesalahan. Silakan coba lagi.');
+        setMessageType('error');
+      } finally {
+        setIsSubmitting(false);
+      }
+    }, 1500);
   };
 
   const contactInfo = [
@@ -90,10 +144,15 @@ const Contact = () => {
     },
   ];
 
+  const isFormValid =
+    formData.name.trim() &&
+    formData.email.trim() &&
+    formData.message.trim() &&
+    !isSubmitting;
+
   return (
     <section id="contact" ref={ref} className="min-h-screen flex items-center py-20 px-4 md:px-8">
       <div className="max-w-5xl mx-auto w-full">
-        {/* Section header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="gradient-text">Mari Terhubung</span>
@@ -104,9 +163,7 @@ const Contact = () => {
           </p>
         </div>
 
-        {/* Content grid */}
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Left - Contact information */}
           <div
             className={`transition-all duration-1000 transform ${
               inView
@@ -115,7 +172,9 @@ const Contact = () => {
             }`}
           >
             <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-white mb-8">Informasi Kontak</h3>
+              <h3 className="text-2xl font-bold text-white mb-8">
+                Informasi Kontak
+              </h3>
 
               {contactInfo.map((contact, idx) => {
                 const Icon = contact.icon;
@@ -127,24 +186,27 @@ const Contact = () => {
                     rel="noopener noreferrer"
                     className="glass-effect border border-teal-500/30 rounded-lg p-4 hover:border-teal-400 transition-all group block"
                   >
-                    <div className="flex flex-col gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className="p-3 rounded-lg bg-teal-500/20 group-hover:bg-teal-500/30 transition-colors flex-shrink-0">
-                          <Icon className="w-6 h-6 text-teal-400" />
-                        </div>
-                        <p className="text-sm font-semibold text-teal-300">{contact.label}</p>
+                    <div className="flex items-start gap-4">
+                      <div className="p-3 rounded-lg bg-teal-500/20 group-hover:bg-teal-500/30 transition-colors flex-shrink-0">
+                        <Icon className="w-6 h-6 text-teal-400" />
                       </div>
-                      <p className="text-white group-hover:text-teal-300 transition-colors break-all pl-0">
-                        {contact.value}
-                      </p>
+                      <div>
+                        <p className="text-sm font-semibold text-teal-300">
+                          {contact.label}
+                        </p>
+                        <p className="text-white group-hover:text-teal-300 transition-colors break-all">
+                          {contact.value}
+                        </p>
+                      </div>
                     </div>
                   </a>
                 );
               })}
 
-              {/* Social links */}
               <div className="mt-10">
-                <p className="text-sm font-semibold text-teal-300 mb-4">Ikuti saya di</p>
+                <p className="text-sm font-semibold text-teal-300 mb-4">
+                  Ikuti saya di
+                </p>
                 <div className="grid grid-cols-4 gap-4">
                   {socialLinks.map((social, idx) => {
                     const Icon = social.icon;
@@ -166,7 +228,6 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right - Contact form */}
           <div
             className={`transition-all duration-1000 transform ${
               inView
@@ -181,8 +242,11 @@ const Contact = () => {
               <h3 className="text-2xl font-bold text-white mb-6">Kirim Pesan</h3>
 
               <div>
-                <label htmlFor="name" className="block text-sm font-semibold text-teal-300 mb-2">
-                  Nama
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-semibold text-teal-300 mb-2"
+                >
+                  Nama <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -190,15 +254,23 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-lg bg-ocean-600/20 border border-teal-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
-                  placeholder="Nama Anda"
+                  disabled={isSubmitting}
+                  className={`w-full px-4 py-3 rounded-lg bg-ocean-600/20 border ${
+                    errors.name ? 'border-red-500' : 'border-teal-500/30'
+                  } text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors disabled:opacity-50`}
+                  placeholder="Masukkan nama Anda"
                 />
+                {errors.name && (
+                  <p className="text-red-400 text-xs mt-1">{errors.name}</p>
+                )}
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-teal-300 mb-2">
-                  Email
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-semibold text-teal-300 mb-2"
+                >
+                  Email <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="email"
@@ -206,40 +278,61 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 rounded-lg bg-ocean-600/20 border border-teal-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors"
-                  placeholder="Email Anda"
+                  disabled={isSubmitting}
+                  className={`w-full px-4 py-3 rounded-lg bg-ocean-600/20 border ${
+                    errors.email ? 'border-red-500' : 'border-teal-500/30'
+                  } text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors disabled:opacity-50`}
+                  placeholder="Masukkan email Anda"
                 />
+                {errors.email && (
+                  <p className="text-red-400 text-xs mt-1">{errors.email}</p>
+                )}
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-semibold text-teal-300 mb-2">
-                  Pesan
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-semibold text-teal-300 mb-2"
+                >
+                  Pesan <span className="text-red-400">*</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  required
+                  disabled={isSubmitting}
                   rows="5"
-                  className="w-full px-4 py-3 rounded-lg bg-ocean-600/20 border border-teal-500/30 text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors resize-none"
-                  placeholder="Pesan Anda di sini..."
+                  className={`w-full px-4 py-3 rounded-lg bg-ocean-600/20 border ${
+                    errors.message ? 'border-red-500' : 'border-teal-500/30'
+                  } text-white placeholder-gray-500 focus:outline-none focus:border-teal-400 transition-colors resize-none disabled:opacity-50`}
+                  placeholder="Tulis pesan Anda di sini..."
                 ></textarea>
+                {errors.message && (
+                  <p className="text-red-400 text-xs mt-1">{errors.message}</p>
+                )}
               </div>
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={!isFormValid}
                 className="w-full px-6 py-3 bg-gradient-to-r from-teal-500 to-ocean-600 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-teal-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <FiSend className="w-5 h-5" />
                 {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
               </button>
 
-              {submitMessage && (
-                <div className="p-4 bg-teal-500/20 border border-teal-400 rounded-lg text-teal-300 text-sm text-center">
-                  {submitMessage}
+              {submitMessage && messageType === 'success' && (
+                <div className="p-4 bg-teal-500/20 border border-teal-400 rounded-lg flex items-start gap-3">
+                  <FiCheckCircle className="w-5 h-5 text-teal-300 flex-shrink-0 mt-0.5" />
+                  <p className="text-teal-300 text-sm">{submitMessage}</p>
+                </div>
+              )}
+
+              {submitMessage && messageType === 'error' && (
+                <div className="p-4 bg-red-500/20 border border-red-400 rounded-lg flex items-start gap-3">
+                  <FiAlertCircle className="w-5 h-5 text-red-300 flex-shrink-0 mt-0.5" />
+                  <p className="text-red-300 text-sm">{submitMessage}</p>
                 </div>
               )}
             </form>
